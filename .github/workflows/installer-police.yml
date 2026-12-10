@@ -1,0 +1,31 @@
+name: Installer la police du site
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - .github/workflows/installer-police.yml
+
+permissions:
+  contents: write
+
+jobs:
+  police:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Télécharger Instrument Sans (licence libre SIL OFL)
+        run: |
+          mkdir -p assets/fonts
+          base="https://cdn.jsdelivr.net/fontsource/fonts/instrument-sans:vf@latest"
+          curl -fsSL -o assets/fonts/instrument-sans-normal.woff2 "$base/latin-wght-normal.woff2"
+          curl -fsSL -o assets/fonts/instrument-sans-italic.woff2 "$base/latin-wght-italic.woff2"
+          curl -fsSL -o assets/fonts/instrument-sans-ext-normal.woff2 "$base/latin-ext-wght-normal.woff2"
+          ls -la assets/fonts
+      - name: Enregistrer dans le dépôt
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add assets/fonts
+          git diff --cached --quiet || git commit -m "Ajout de la police Instrument Sans"
+          git push
