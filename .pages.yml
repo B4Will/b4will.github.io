@@ -1,0 +1,99 @@
+# Configuration de Pages CMS (https://pagescms.org) : l'interface pour modifier le site sans code.
+media:
+  input: assets/images
+  output: /assets/images
+
+content:
+  # ——— Journal : un article = une actualité ou un carnet de voyage ———
+  - name: journal
+    label: Journal
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [ title, date, lieu ]
+      sort: [ date ]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: Titre, type: string, required: true }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: lieu, label: "Lieu (ex. Roumanie)", type: string }
+      - { name: image, label: Photo principale, type: image, required: true }
+      - { name: description, label: "Résumé pour Google (1 à 2 phrases)", type: text }
+      - { name: body, label: Texte, type: rich-text }
+
+  # ——— Galeries photo ———
+  - name: galeries
+    label: Galeries photo
+    type: collection
+    path: _galeries
+    filename: "{primary}.md"
+    view:
+      fields: [ title, lieu, ordre ]
+      default: { sort: ordre, order: asc }
+    fields:
+      - { name: title, label: Titre de la série, type: string, required: true }
+      - { name: lieu, label: Lieu, type: string }
+      - { name: periode, label: "Période (ex. Avril – mai 2018)", type: string }
+      - { name: ordre, label: "Ordre d'affichage (1 = en premier)", type: number }
+      - { name: description, label: "Présentation (aussi lue par Google)", type: text }
+      - { name: couverture, label: Photo de couverture, type: image, required: true }
+      - name: images
+        label: Photos
+        type: object
+        list: true
+        fields:
+          - { name: src, label: Photo, type: image }
+          - { name: legende, label: "Légende (lieu, date…) — décrit aussi la photo pour Google", type: string }
+      - { name: redirect_from, label: Anciennes adresses, type: string, list: true, hidden: true }
+      - { name: body, label: Texte complémentaire (facultatif), type: rich-text }
+
+  # ——— Pages ———
+  - name: parcours
+    label: "Page : Parcours"
+    type: file
+    path: parcours.md
+    fields:
+      - { name: layout, type: string, hidden: true, default: page }
+      - { name: title, label: Titre, type: string }
+      - { name: permalink, type: string, hidden: true }
+      - { name: redirect_from, type: string, list: true, hidden: true }
+      - { name: description, label: "Résumé pour Google", type: text }
+      - { name: image, label: Image de partage, type: image }
+      - { name: body, label: Texte, type: rich-text }
+
+  - name: contact
+    label: "Page : Contact"
+    type: file
+    path: contact.md
+    fields:
+      - { name: layout, type: string, hidden: true, default: page }
+      - { name: title, label: Titre, type: string }
+      - { name: permalink, type: string, hidden: true }
+      - { name: redirect_from, type: string, list: true, hidden: true }
+      - { name: description, label: "Résumé pour Google", type: text }
+      - { name: image, label: Image de partage, type: image }
+      - { name: body, label: Texte, type: rich-text }
+
+  # ——— Projets de paysage ———
+  - name: projets
+    label: Projets de paysage
+    type: collection
+    path: paysage
+    filename: "{primary}.md"
+    view:
+      fields: [ title, ordre ]
+    fields:
+      - { name: layout, type: string, hidden: true, default: projet }
+      - { name: title, label: Titre du projet, type: string, required: true }
+      - { name: sous_titre, label: "Sous-titre (type, année, lieu)", type: string }
+      - { name: permalink, label: "Adresse de la page (ex. /paysage/mon-projet/)", type: string }
+      - { name: redirect_from, type: string, list: true, hidden: true }
+      - { name: description, label: "Résumé pour Google", type: text }
+      - { name: image, label: Image principale, type: image }
+      - { name: bandeau, label: "Bandeau (3 photos en haut de page)", type: image, list: true }
+      - { name: ordre, label: Ordre d'affichage, type: number }
+      - { name: youtube, label: "Vidéo YouTube (identifiant, ex. rZSohIyJlts)", type: string }
+      - { name: calameo, label: "Document Calaméo (code bkcode)", type: string }
+      - { name: calameo_titre, label: Titre du document Calaméo, type: string }
+      - { name: body, label: Texte, type: rich-text }
