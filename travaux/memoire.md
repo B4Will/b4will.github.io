@@ -2,7 +2,7 @@
 layout: projet
 title: "Photographier le dessein du projet"
 sous_titre: "Mémoire de master en paysage, ENSP Versailles 2018 — Nanterre"
-permalink: /paysage/memoire-nanterre/
+permalink: /travaux/memoire/
 redirect_from:
   - /mmoire
 description: "« Photographier le dessein du projet » : mémoire de master en paysage (ENSP Versailles) sur la photographie comme langage du paysagiste, expérimenté à Nanterre."
@@ -12,6 +12,9 @@ bandeau:
   - /assets/images/paysage/memoire/_dsc8980.jpg
   - /assets/images/paysage/memoire/19032019-_a7_3897-2.jpg
 ordre: 2
+menu: Mémoire
+galerie: /galerie/nanterre/
+video_en_haut: true
 youtube: "rZSohIyJlts"
 calameo: "00826748823fa7c366adc"
 calameo_titre: "Le mémoire en ligne"
@@ -54,5 +57,3 @@ L’image photographique est parfois assez large de sens pour y voir ce que l’
 *¹ BINET, Hélène. « Composing space », conférence à la Harvard Graduate School of Design, mars 2012.*
 
 > « En quoi l’acte photographique peut il aider la rencontre entre un corps et un espace ? »
-
-[Voir la galerie photo de Nanterre →](/photographie/nanterre)

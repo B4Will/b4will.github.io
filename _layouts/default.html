@@ -23,10 +23,15 @@
     <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
     <nav id="nav" class="site-nav" aria-label="Navigation principale">
       {% assign u = page.url %}
-      <a href="{{ '/paysage/' | relative_url }}" {% if u contains '/paysage' %}aria-current="page"{% endif %}>Paysage</a>
-      <a href="{{ '/photographie/' | relative_url }}" {% if u contains '/photographie' %}aria-current="page"{% endif %}>Photographie</a>
-      <a href="{{ '/journal/' | relative_url }}" {% if u contains '/journal' %}aria-current="page"{% endif %}>Journal</a>
       <a href="{{ '/parcours/' | relative_url }}" {% if u contains '/parcours' %}aria-current="page"{% endif %}>Parcours</a>
+      <a href="{{ '/galerie/' | relative_url }}" {% if u contains '/galerie' %}aria-current="page"{% endif %}>Galerie</a>
+      <div class="sous-menu{% if u contains '/travaux' %} actif{% endif %}">
+        <button class="sous-menu-bouton" aria-expanded="false" aria-controls="menu-travaux">Travaux</button>
+        <div id="menu-travaux" class="sous-menu-liste">
+          {% assign projets = site.pages | where: "layout", "projet" | sort: "ordre" %}
+          {% for p in projets %}<a href="{{ p.url | relative_url }}" {% if u == p.url %}aria-current="page"{% endif %}>{{ p.menu | default: p.title }}</a>{% endfor %}
+        </div>
+      </div>
       <a href="{{ '/contact/' | relative_url }}" {% if u contains '/contact' %}aria-current="page"{% endif %}>Contact</a>
     </nav>
   </header>

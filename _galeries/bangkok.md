@@ -1,10 +1,13 @@
 ---
 title: "Un élan sédimentaire"
+sous_titre: "Diplôme de paysage 2018, ENSP Versailles"
 lieu: "Bangkok, Thaïlande"
 periode: "Avril – mai 2018"
 ordre: 1
 description: "Diplôme de paysage 2018, ENSP Versailles. Photographies du voyage de diplôme à Bangkok, autour du risque de submersion."
 couverture: /assets/images/galeries/bangkok/couverture.jpg
+projet: /travaux/diplome/
+projet_libelle: Vers le diplôme
 redirect_from:
   - /bangkok-1
 images:

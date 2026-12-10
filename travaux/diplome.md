@@ -2,7 +2,7 @@
 layout: projet
 title: "Un élan sédimentaire"
 sous_titre: "Diplôme de paysage 2018, ENSP Versailles — Bangkok, Thaïlande"
-permalink: /paysage/diplome-bangkok/
+permalink: /travaux/diplome/
 redirect_from:
   - /diplme-2
   - /travaux-1
@@ -13,6 +13,8 @@ bandeau:
   - /assets/images/paysage/diplome/30012019-_a7_2828.jpg
   - /assets/images/paysage/diplome/_dsc1584-5.jpg
 ordre: 1
+menu: Diplôme
+galerie: /galerie/bangkok/
 calameo: "008267488a8ee66faf5ad"
 calameo_titre: "La plaquette de diplôme"
 ---
@@ -52,5 +54,3 @@ Ce film est une manière pour moi de restituer mon voyage de diplôme à Bangkok
 Comment l’énergie face au risque peut elle générer une nouvelle façon de produire de la ville. Intéressé par les schémas de cité jardin d’Ebenezer Howard. Ou encore par le prix d’urbanisme de Michel Desvigne en 2001 sur le Paysage zéro. Qui sont des actions inversées, en concevant le paysage en même temps et ou avant la ville. Ces idéologies ne peuvent elles pas dans le cas de villes à risque, aider à concilier l’habitat d’un territoire et aléas environnementaux ?
 
 > « Les deltas sont les berceaux de notre civilisation. Mais a-t-on toujours autant de raisons d’y vivre aujourd’hui ? »
-
-[Voir la galerie photo de Bangkok →](/photographie/bangkok)

@@ -8,6 +8,14 @@ if (bouton && nav) {
   });
 }
 
+// Sous-menu « Travaux » (clic sur écran tactile)
+document.querySelectorAll('.sous-menu-bouton').forEach((b) => {
+  b.addEventListener('click', () => {
+    const ouvert = b.parentElement.classList.toggle('ouvert');
+    b.setAttribute('aria-expanded', ouvert);
+  });
+});
+
 // Visionneuse des galeries
 document.querySelectorAll('[data-lightbox]').forEach((galerie) => {
   const liens = [...galerie.querySelectorAll('a')];

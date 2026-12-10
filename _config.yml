@@ -39,14 +39,14 @@ plugins:
 collections:
   galeries:
     output: true
-    permalink: /photographie/:name/
+    permalink: /galerie/:name/
 
 defaults:
   - scope: { path: "", type: posts }
     values: { layout: post }
   - scope: { path: "", type: galeries }
     values: { layout: galerie }
-  - scope: { path: "paysage" }
+  - scope: { path: "travaux" }
     values: { layout: projet }
 
 # Les photos dont le nom commence par « _ » (ex. _DSC1234.jpg) doivent être publiées quand même

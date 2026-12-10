@@ -11,16 +11,17 @@ et se téléchargent avec `telecharger-images.sh` ou l'action GitHub « Importer
 | Ancienne adresse | Nouvelle adresse | Fichier |
 |---|---|---|
 | /home | / | index.html |
-| /parcours et /parcours-1 | /parcours/ (les deux textes réunis) | parcours.md |
-| /diplme-2 et /travaux-1 | /paysage/diplome-bangkok/ | paysage/diplome-bangkok.md |
-| /mmoire | /paysage/memoire-nanterre/ | paysage/memoire-nanterre.md |
-| /galeries-mosaque | /photographie/ | photographie.html |
-| /bangkok-1 | /photographie/bangkok/ | _galeries/bangkok.md |
-| /mmoire-galerie | /photographie/nanterre/ | _galeries/nanterre.md |
-| /nouvelle-page | /photographie/un-art-cache-dans-l-autre/ | _galeries/un-art-cache-dans-l-autre.md |
-| /photographier-paris-galerie | /photographie/photographier-paris/ | _galeries/photographier-paris.md |
+| /parcours | /parcours/ (« Mon cheminement ») | parcours.md |
+| /parcours-1 | /parcours/qui-suis-je/ | qui-suis-je.md |
+| /diplme-2 et /travaux-1 | /travaux/diplome/ | travaux/diplome.md |
+| /mmoire | /travaux/memoire/ | travaux/memoire.md |
+| /galeries-mosaque | /galerie/ | galerie.html |
+| /bangkok-1 | /galerie/bangkok/ | _galeries/bangkok.md |
+| /mmoire-galerie | /galerie/nanterre/ | _galeries/nanterre.md |
+| /nouvelle-page | /galerie/un-art-cache-dans-l-autre/ | _galeries/un-art-cache-dans-l-autre.md |
+| /photographier-paris-galerie | /galerie/photographier-paris/ | _galeries/photographier-paris.md |
 | /contact-1 | /contact/ | contact.md |
-| (fil Instagram de l'accueil) | /journal/ | _posts/ |
+| (fil Instagram de l'accueil) | Actualités de l'accueil + /journal/ | _posts/ |
 
 ## Ce qui n'a pas été repris
 

@@ -3,7 +3,7 @@ layout: default
 ---
 <article class="page-article">
   <header class="page-head">
-    <h1>{{ page.title }}</h1>
+    <h1>{{ page.titre_affiche | default: page.title }}</h1>
     {% if page.sous_titre %}<p class="lede">{{ page.sous_titre }}</p>{% endif %}
   </header>
   <div class="prose">

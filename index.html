@@ -4,40 +4,21 @@ redirect_from:
   - /home
 image: /assets/images/galeries/figer-un-paysage-liquide/couverture.jpg
 ---
-{% assign galeries = site.galeries | sort: "ordre" %}
 <section class="hero">
   <img class="hero-img" src="{{ '/assets/images/galeries/figer-un-paysage-liquide/couverture.jpg' | relative_url }}" alt="La Loire dans le périmètre UNESCO, photographie de William Brindel" fetchpriority="high">
   <div class="hero-text">
     <h1>William Brindel</h1>
-    <p>Paysagiste diplômé d’État et photographe.<br>Comprendre comment l’on habite un territoire, du delta de Bangkok aux bords de Loire.</p>
+    <p class="hero-metiers">Paysagiste diplômé d’État<br>Photographe</p>
   </div>
+  <a class="defiler" href="#actualites">Faire défiler</a>
 </section>
 
-<section class="entrees">
-  <a class="entree" href="{{ '/paysage/' | relative_url }}">
-    <img src="{{ '/assets/images/paysage/diplome/_dsc1584-5.jpg' | relative_url }}" alt="Projet de diplôme à Bangkok" loading="lazy">
-    <span class="entree-titre">Paysage</span>
-    <span class="entree-texte">Diplôme, mémoire et projets</span>
-  </a>
-  <a class="entree" href="{{ '/photographie/' | relative_url }}">
-    <img src="{{ '/assets/images/galeries/un-art-cache-dans-l-autre/couverture.jpg' | relative_url }}" alt="Parc photographié par William Brindel" loading="lazy">
-    <span class="entree-titre">Photographie</span>
-    <span class="entree-texte">{{ galeries.size }} séries, de New York à Bangkok</span>
-  </a>
-  <a class="entree" href="{{ '/journal/' | relative_url }}">
-    {% assign dernier = site.posts.first %}
-    <img src="{{ dernier.image | relative_url }}" alt="{{ dernier.title }}" loading="lazy">
-    <span class="entree-titre">Journal</span>
-    <span class="entree-texte">Carnets de voyage et actualités</span>
-  </a>
-</section>
-
-<section class="section">
+<section class="section" id="actualites">
   <div class="section-head">
-    <h2>Dernières nouvelles</h2>
-    <a href="{{ '/journal/' | relative_url }}">Tout le journal →</a>
+    <h2>Actualités</h2>
+    <a href="{{ '/journal/' | relative_url }}">Toutes les actualités →</a>
   </div>
-  <div class="cartes">
-    {% for post in site.posts limit: 3 %}{% include carte-post.html post=post %}{% endfor %}
+  <div class="cartes cartes-4">
+    {% for post in site.posts limit: 4 %}{% include carte-post.html post=post %}{% endfor %}
   </div>
 </section>

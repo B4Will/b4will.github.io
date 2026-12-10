@@ -6,7 +6,7 @@ media:
 content:
   # ——— Journal : un article = une actualité ou un carnet de voyage ———
   - name: journal
-    label: Journal
+    label: Actualités
     type: collection
     path: _posts
     filename: "{year}-{month}-{day}-{primary}.md"
@@ -38,6 +38,9 @@ content:
       - { name: ordre, label: "Ordre d'affichage (1 = en premier)", type: number }
       - { name: description, label: "Présentation (aussi lue par Google)", type: text }
       - { name: couverture, label: Photo de couverture, type: image, required: true }
+      - { name: sous_titre, label: Sous-titre (facultatif), type: string }
+      - { name: projet, label: "Travail lié (ex. /travaux/diplome/)", type: string }
+      - { name: projet_libelle, label: "Texte du bouton (ex. Vers le diplôme)", type: string }
       - name: images
         label: Photos
         type: object
@@ -53,6 +56,20 @@ content:
     label: "Page : Parcours"
     type: file
     path: parcours.md
+    fields:
+      - { name: layout, type: string, hidden: true, default: page }
+      - { name: title, label: Titre, type: string }
+      - { name: titre_affiche, label: Titre affiché sur la page, type: string }
+      - { name: permalink, type: string, hidden: true }
+      - { name: redirect_from, type: string, list: true, hidden: true }
+      - { name: description, label: "Résumé pour Google", type: text }
+      - { name: image, label: Image de partage, type: image }
+      - { name: body, label: Texte, type: rich-text }
+
+  - name: qui-suis-je
+    label: "Page : Qui suis-je ?"
+    type: file
+    path: qui-suis-je.md
     fields:
       - { name: layout, type: string, hidden: true, default: page }
       - { name: title, label: Titre, type: string }
@@ -75,19 +92,22 @@ content:
       - { name: image, label: Image de partage, type: image }
       - { name: body, label: Texte, type: rich-text }
 
-  # ——— Projets de paysage ———
+  # ——— Travaux (menu « Travaux ») ———
   - name: projets
-    label: Projets de paysage
+    label: Travaux
     type: collection
-    path: paysage
+    path: travaux
     filename: "{primary}.md"
     view:
       fields: [ title, ordre ]
     fields:
       - { name: layout, type: string, hidden: true, default: projet }
       - { name: title, label: Titre du projet, type: string, required: true }
+      - { name: menu, label: "Nom dans le menu Travaux (ex. Diplôme)", type: string }
+      - { name: galerie, label: "Galerie liée (ex. /galerie/bangkok/)", type: string }
+      - { name: video_en_haut, label: "Vidéo en haut de page", type: boolean }
       - { name: sous_titre, label: "Sous-titre (type, année, lieu)", type: string }
-      - { name: permalink, label: "Adresse de la page (ex. /paysage/mon-projet/)", type: string }
+      - { name: permalink, label: "Adresse de la page (ex. /travaux/mon-projet/)", type: string }
       - { name: redirect_from, type: string, list: true, hidden: true }
       - { name: description, label: "Résumé pour Google", type: text }
       - { name: image, label: Image principale, type: image }

@@ -1,10 +1,13 @@
 ---
 title: "Le dessein du projet"
+sous_titre: "Mémoire d’études de master en paysage, ENSP Versailles 2018"
 lieu: "Nanterre, France"
 periode: "Février – avril 2018"
 ordre: 2
 description: "Mémoire d’études de master en paysage, ENSP Versailles 2018. Premier arpentage en février 2018, puis retour sur site le 10 avril 2018."
 couverture: /assets/images/galeries/nanterre/couverture.jpg
+projet: /travaux/memoire/
+projet_libelle: Vers le mémoire
 redirect_from:
   - /mmoire-galerie
 images:
