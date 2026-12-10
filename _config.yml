@@ -1,8 +1,8 @@
-# Réglages du site — modifiables aussi depuis Pages CMS (onglet « Réglages »)
+# Réglages du site
 title: William Brindel
 tagline: Paysagiste diplômé d’État & photographe
 description: "William Brindel, paysagiste diplômé d’État (ENSP Versailles) et photographe entre Paris et la Touraine : projets de paysage, galeries photo et carnets de voyage."
-url: "https://williambrindel.com"
+url: "https://b4will.github.io"   # le jour du lancement : "https://williambrindel.com"
 baseurl: ""
 # Aperçu : tant que "apercu" vaut true, Google est prié de ne pas référencer le site.
 # Passer à false le jour où williambrindel.com pointe vers ce site.
@@ -48,6 +48,13 @@ defaults:
     values: { layout: galerie }
   - scope: { path: "paysage" }
     values: { layout: projet }
+
+# Les photos dont le nom commence par « _ » (ex. _DSC1234.jpg) doivent être publiées quand même
+include:
+  - "_*.jpg"
+  - "_*.jpeg"
+  - "_*.png"
+  - "_*.JPG"
 
 exclude:
   - README.md
