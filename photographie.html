@@ -1,0 +1,24 @@
+---
+layout: default
+title: Photographie
+permalink: /photographie/
+redirect_from:
+  - /galeries-mosaque
+description: "Galeries photographiques de William Brindel : Bangkok, Nanterre, parcs et jardins, Paris, reconductions et la Loire."
+---
+<section class="section">
+  <header class="page-head">
+    <h1>Photographie</h1>
+    <p class="lede">Séries photographiques, entre projet de paysage et regard de voyage.</p>
+  </header>
+  <div class="series">
+    {% assign galeries = site.galeries | sort: "ordre" %}
+    {% for g in galeries %}
+    <a class="serie" href="{{ g.url | relative_url }}">
+      <img src="{{ g.couverture | relative_url }}" alt="{{ g.title | escape }} — {{ g.lieu | escape }}" loading="lazy">
+      <span class="serie-titre">{{ g.title }}</span>
+      <span class="serie-meta">{{ g.lieu }} · {{ g.periode }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

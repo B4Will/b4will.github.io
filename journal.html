@@ -1,0 +1,15 @@
+---
+layout: default
+title: Journal
+permalink: /journal/
+description: "Le journal de William Brindel : carnets de voyage, photographies et actualités."
+---
+<section class="section">
+  <header class="page-head">
+    <h1>Journal</h1>
+    <p class="lede">Carnets de voyage, photographies et actualités.</p>
+  </header>
+  <div class="cartes">
+    {% for post in site.posts %}{% include carte-post.html post=post %}{% endfor %}
+  </div>
+</section>

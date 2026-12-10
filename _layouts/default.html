@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% seo %}
+  {% if site.apercu %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+  {% if page.url == "/" %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"William Brindel","jobTitle":"Paysagiste diplômé d’État et photographe","url":"{{ site.url }}","email":"mailto:{{ site.author.email }}","alumniOf":"École nationale supérieure de paysage de Versailles","address":{"@type":"PostalAddress","addressLocality":"Paris / Amboise","addressCountry":"FR"},"sameAs":["{{ site.reseaux.instagram }}","{{ site.reseaux.linkedin }}","{{ site.reseaux.px500 }}"]}
+  </script>
+  {% endif %}
+</head>
+<body class="{{ page.layout }}">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <span class="brand-name">William Brindel</span>
+      <span class="brand-tag">{{ site.tagline }}</span>
+    </a>
+    <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="site-nav" aria-label="Navigation principale">
+      {% assign u = page.url %}
+      <a href="{{ '/paysage/' | relative_url }}" {% if u contains '/paysage' %}aria-current="page"{% endif %}>Paysage</a>
+      <a href="{{ '/photographie/' | relative_url }}" {% if u contains '/photographie' %}aria-current="page"{% endif %}>Photographie</a>
+      <a href="{{ '/journal/' | relative_url }}" {% if u contains '/journal' %}aria-current="page"{% endif %}>Journal</a>
+      <a href="{{ '/parcours/' | relative_url }}" {% if u contains '/parcours' %}aria-current="page"{% endif %}>Parcours</a>
+      <a href="{{ '/contact/' | relative_url }}" {% if u contains '/contact' %}aria-current="page"{% endif %}>Contact</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="contour" aria-hidden="true"></div>
+    <div class="footer-inner">
+      <p>© {{ site.time | date: "%Y" }} William Brindel — Paris / Amboise</p>
+      <p class="social">
+        <a href="{{ site.reseaux.instagram }}" rel="me">Instagram</a>
+        <a href="{{ site.reseaux.linkedin }}" rel="me">LinkedIn</a>
+        <a href="{{ site.reseaux.px500 }}" rel="me">500px</a>
+        <a href="mailto:{{ site.author.email }}">E-mail</a>
+      </p>
+    </div>
+  </footer>
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
+</html>

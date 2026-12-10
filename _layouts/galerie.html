@@ -1,0 +1,29 @@
+---
+layout: default
+---
+<article class="galerie">
+  <header class="page-head">
+    <p class="kicker"><a href="{{ '/photographie/' | relative_url }}">Photographie</a></p>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.lieu }} · {{ page.periode }}</p>
+    {% if page.description %}<p class="intro">{{ page.description }}</p>{% endif %}
+    {% if content != "" %}<div class="prose">{{ content }}</div>{% endif %}
+  </header>
+
+  {% if page.images.size > 0 %}
+  <div class="mosaique" data-lightbox>
+    {% for img in page.images %}
+      {% if img.legende and img.legende != "" %}{% assign alt = img.legende %}{% else %}{% capture alt %}{{ page.title }} — {{ page.lieu }}, photo {{ forloop.index }}{% endcapture %}{% endif %}
+      <figure>
+        <a href="{{ img.src | relative_url }}"><img src="{{ img.src | relative_url }}" alt="{{ alt | escape }}" loading="lazy" decoding="async"></a>
+        {% if img.legende and img.legende != "" %}<figcaption>{{ img.legende }}</figcaption>{% endif %}
+      </figure>
+    {% endfor %}
+  </div>
+  {% else %}
+  <figure class="seule"><img src="{{ page.couverture | relative_url }}" alt="{{ page.title }} — {{ page.lieu }}"></figure>
+  <p class="intro centre">Série en cours — les photographies arrivent bientôt.</p>
+  {% endif %}
+
+  <nav class="suite"><a href="{{ '/photographie/' | relative_url }}">← Toutes les galeries</a></nav>
+</article>

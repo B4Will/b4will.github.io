@@ -1,0 +1,22 @@
+---
+layout: default
+title: Paysage
+permalink: /paysage/
+description: "Travaux de paysage de William Brindel, paysagiste diplômé d’État : diplôme « Un élan sédimentaire » à Bangkok et mémoire « Photographier le dessein du projet » à Nanterre."
+---
+<section class="section">
+  <header class="page-head">
+    <h1>Paysage</h1>
+    <p class="lede">Projets et recherches de paysagiste diplômé d’État (ENSP Versailles).</p>
+  </header>
+  <div class="series">
+    {% assign projets = site.pages | where: "layout", "projet" | sort: "ordre" %}
+    {% for p in projets %}
+    <a class="serie" href="{{ p.url | relative_url }}">
+      <img src="{{ p.image | relative_url }}" alt="{{ p.title | escape }}" loading="lazy">
+      <span class="serie-titre">« {{ p.title }} »</span>
+      <span class="serie-meta">{{ p.sous_titre }}</span>
+    </a>
+    {% endfor %}
+  </div>
+</section>

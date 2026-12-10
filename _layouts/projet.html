@@ -1,0 +1,26 @@
+---
+layout: default
+---
+<article class="page-article projet">
+  <header class="page-head">
+    <p class="kicker"><a href="{{ '/paysage/' | relative_url }}">Paysage</a></p>
+    <h1>« {{ page.title }} »</h1>
+    {% if page.sous_titre %}<p class="lede">{{ page.sous_titre }}</p>{% endif %}
+  </header>
+  {% if page.bandeau %}
+  <div class="bandeau">
+    {% for img in page.bandeau %}<img src="{{ img | relative_url }}" alt="{{ page.title }} — image {{ forloop.index }}" loading="{% if forloop.first %}eager{% else %}lazy{% endif %}">{% endfor %}
+  </div>
+  {% endif %}
+  <div class="prose">
+    {{ content }}
+    {% if page.youtube %}
+    <h2>Le film</h2>
+    <div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/{{ page.youtube }}" title="Film — {{ page.title | escape }}" loading="lazy" allowfullscreen></iframe></div>
+    {% endif %}
+    {% if page.calameo %}
+    <h2>{{ page.calameo_titre | default: "Le document" }}</h2>
+    <div class="embed"><iframe src="https://v.calameo.com/?bkcode={{ page.calameo }}" title="{{ page.calameo_titre | default: 'Document' }} — {{ page.title | escape }} (Calaméo)" loading="lazy" allowfullscreen></iframe></div>
+    {% endif %}
+  </div>
+</article>
