@@ -2,11 +2,11 @@
 title: William Brindel
 tagline: Paysagiste diplômé d’État & photographe
 description: "William Brindel, paysagiste diplômé d’État (ENSP Versailles) et photographe entre Paris et la Touraine : projets de paysage, galeries photo et carnets de voyage."
-url: "https://b4will.github.io"   # le jour du lancement : "https://williambrindel.com"
+url: "https://williambrindel.com"
 baseurl: ""
 # Aperçu : tant que "apercu" vaut true, Google est prié de ne pas référencer le site.
 # Passer à false le jour où williambrindel.com pointe vers ce site.
-apercu: true
+apercu: false
 
 lang: fr_FR
 locale: fr_FR
