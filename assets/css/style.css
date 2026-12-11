@@ -71,7 +71,7 @@ h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 2.8rem 0 1rem; }
 .hero-img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; will-change: transform; }
 .masque { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .hero { min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
-@media (prefers-reduced-motion: reduce) { .cartes-4 { grid-template-columns: repeat(4, 1fr); }
+.cartes-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .cartes-4 { grid-template-columns: repeat(2, 1fr); } }
 .entrees { width: var(--large); margin: 3rem auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .entree { text-decoration: none; display: flex; flex-direction: column; }
