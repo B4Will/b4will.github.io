@@ -66,20 +66,12 @@ h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 2.8rem 0 1rem; }
 }
 
 /* Accueil */
-.hero { position: relative; min-height: min(82vh, 760px); display: grid; align-items: end; color: #fff; overflow: hidden; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.hero::after { content: ""; position: absolute; inset: 0; background: rgba(20, 24, 18, .35); }
-.hero-text { position: relative; z-index: 1; width: var(--large); margin: 0 auto; padding: 0 0 3.5rem; }
-.hero-text h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); margin: 0; }
-.hero-text p { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 34em; margin: .6rem 0 0; }
-.hero { min-height: 100svh; min-height: calc(100vh - 60px); }
-.hero-text { text-align: center; padding-bottom: 6rem; align-self: center; }
-.hero-metiers { margin: .8rem auto 0 !important; text-transform: uppercase; letter-spacing: .25em; font-size: clamp(.85rem, 1.3vw, 1rem) !important; line-height: 2; }
-.defiler { position: absolute; z-index: 1; bottom: 1.6rem; left: 50%; transform: translateX(-50%); color: #fff; text-decoration: none; text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; }
-.defiler::after { content: ""; display: block; width: 1px; height: 2.2rem; background: #fff; margin: .6rem auto 0; animation: descend 2s ease-in-out infinite; transform-origin: top; }
-@keyframes descend { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
-@media (prefers-reduced-motion: reduce) { .defiler::after { animation: none; } }
-.cartes-4 { grid-template-columns: repeat(4, 1fr); }
+.hero { position: relative; overflow: hidden; background: #e9e9e6; }
+/* L'image est plus haute que le bandeau : elle peut coulisser au défilement (parallaxe) */
+.hero-img { position: absolute; left: 0; top: -12%; width: 100%; height: 124%; object-fit: cover; will-change: transform; }
+.masque { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hero { min-height: calc(100vh - 60px); min-height: calc(100svh - 60px); }
+@media (prefers-reduced-motion: reduce) { .cartes-4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 960px) { .cartes-4 { grid-template-columns: repeat(2, 1fr); } }
 .entrees { width: var(--large); margin: 3rem auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .entree { text-decoration: none; display: flex; flex-direction: column; }
@@ -161,3 +153,28 @@ h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 2.8rem 0 1rem; }
 .social { display: flex; gap: 1.2rem; flex-wrap: wrap; }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { color: #f0c896; }
+
+/* ——— Animations douces ——— */
+:root { --ease: cubic-bezier(.22, .61, .36, 1); }
+.js-anim .apparait { opacity: 0; transform: translateY(18px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--delai, 0s); }
+.js-anim .apparait.visible { opacity: 1; transform: none; }
+/* Photos : fondu à la fin du chargement */
+.js-anim .fondu { opacity: 0; transition: opacity .8s var(--ease), filter .4s var(--ease), transform .6s var(--ease); }
+.js-anim .fondu.charge { opacity: 1; }
+/* Survols discrets */
+.serie, .carte, .entree { transition: transform .5s var(--ease); }
+.serie:hover, .carte:hover { transform: translateY(-4px); }
+.serie img, .carte img { transition: filter .5s var(--ease), opacity .8s var(--ease); }
+.serie:hover img, .carte:hover img { filter: brightness(.9); }
+.mosaique a img { transition: filter .5s var(--ease), opacity .8s var(--ease); }
+.mosaique a:hover img { filter: brightness(.88); }
+.site-nav a, .sous-menu-bouton, .bouton { transition: color .3s var(--ease), border-color .3s var(--ease), background-color .3s var(--ease); }
+.visionneuse { animation: ouvrir .35s var(--ease); }
+.visionneuse img { transition: opacity .35s var(--ease); }
+@keyframes ouvrir { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .js-anim .apparait, .js-anim .fondu { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .hero-img { top: 0; height: 100%; transform: none !important; }
+  .serie:hover, .carte:hover { transform: none; }
+  .visionneuse { animation: none; }
+}

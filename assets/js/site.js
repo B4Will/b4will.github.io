@@ -63,3 +63,50 @@ document.querySelectorAll('[data-lightbox]').forEach((galerie) => {
     x0 = null;
   });
 });
+
+// ——— Animations douces ———
+const mouvementReduit = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Apparition du contenu à l'entrée dans l'écran
+if (!mouvementReduit && 'IntersectionObserver' in window) {
+  const cibles = document.querySelectorAll(
+    '.page-head, .section-head, .prose > *, .series > *, .cartes > *, .mosaique > figure, .bandeau > img, .suite, .galerie > .centre'
+  );
+  const vues = new IntersectionObserver((entrees) => {
+    entrees.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); vues.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  cibles.forEach((el) => {
+    // léger décalage entre les éléments voisins d'une même grille
+    const rang = [...el.parentElement.children].indexOf(el) % 4;
+    el.style.setProperty('--delai', (rang * 0.08) + 's');
+    el.classList.add('apparait');
+    vues.observe(el);
+  });
+}
+
+// Fondu des photos une fois chargées
+if (!mouvementReduit) {
+  document.querySelectorAll('.mosaique img, .serie img, .carte img, .bandeau img, .prose img').forEach((img) => {
+    img.classList.add('fondu');
+    const ok = () => img.classList.add('charge');
+    if (img.complete && img.naturalWidth) ok();
+    else { img.addEventListener('load', ok, { once: true }); img.addEventListener('error', ok, { once: true }); }
+  });
+}
+
+// Image d'accueil qui coulisse au défilement (parallaxe)
+const imageAccueil = document.querySelector('.hero-img');
+if (imageAccueil && !mouvementReduit) {
+  const bandeau = imageAccueil.parentElement;
+  let enAttente = false;
+  const deplacer = () => {
+    const h = bandeau.offsetHeight;
+    const y = Math.min(window.scrollY, h);
+    imageAccueil.style.transform = `translate3d(0, ${(y * 0.35).toFixed(1)}px, 0)`;
+    enAttente = false;
+  };
+  window.addEventListener('scroll', () => { if (!enAttente) { enAttente = true; requestAnimationFrame(deplacer); } }, { passive: true });
+  deplacer();
+}
